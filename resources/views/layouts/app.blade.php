@@ -29,48 +29,13 @@
         }
 
         .admin-user-card {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            width: 100%;
+            display: grid;
+            width: 44px;
+            height: 44px;
+            place-items: center;
             border-radius: 12px;
             background: rgb(255 255 255 / 5%);
-            padding: 8px 12px 8px 0;
-        }
-
-        .admin-user-avatar {
-            display: grid;
-            width: 40px;
-            height: 40px;
-            flex: 0 0 40px;
-            place-items: center;
-            border-radius: 9999px;
-            background: #d7b65d;
-            color: #173c2d;
-            font-weight: 700;
-        }
-
-        .admin-user-details {
-            min-width: 0;
-            flex: 1;
-        }
-
-        .admin-user-name {
-            margin: 0;
-            color: white;
-            overflow: hidden;
-            font-size: 12px;
-            font-weight: 600;
-            line-height: 16px;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-        }
-
-        .admin-user-role {
-            margin: 4px 0 0;
-            color: rgb(220 252 231 / 70%);
-            font-size: 10px;
-            line-height: 12px;
+            padding: 0;
         }
 
         @media (min-width: 768px) {
@@ -93,7 +58,8 @@
                 right: auto !important;
                 bottom: 12px !important;
                 left: 24px !important;
-                width: 216px !important;
+                width: 44px !important;
+                height: 44px !important;
                 margin: 0 !important;
             }
 
@@ -183,7 +149,7 @@
             <div class="flex items-center gap-3 border-b border-white/10 px-5 py-6">
                 <div class="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-[#d7b65d] bg-white p-0.5"><img src="{{ asset('cvsu-logo.png') }}" alt="Cavite State University seal" class="h-full w-full object-contain"></div>
                 <div class="min-w-0">
-                    <h1 class="truncate text-xs font-extrabold tracking-[.08em]">CAVITE STATE UNIVERSITY</h1>
+                    <h1 class="text-[10px] font-extrabold leading-tight tracking-[.04em]">CAVITE STATE UNIVERSITY</h1>
                     <p class="mt-1 text-xs text-green-100">Student Lost &amp; Found</p>
                     <p class="text-[10px] text-green-200/70">Administrator Portal</p>
                 </div>
@@ -230,26 +196,11 @@
                     </div>
                 </details>
 
-                <a href="{{ route('admin.profile') }}" class="submenu-link mt-2 {{ request()->routeIs('admin.profile') ? 'active' : '' }}">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round' stroke-linejoin='round' stroke-width='1.8' d='M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-5v2m0 14v2m9-9h-2M5 12H3' /></svg>
-                    <span>Settings</span>
-                </a>
             </nav>
 
             <div id="admin-user-footer" class="admin-user-footer">
-                <a id="admin-user-card" href="{{ route('admin.profile') }}" class="admin-user-card flex items-center gap-3 rounded-xl bg-white/5 p-3 transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-[#d7b65d]" aria-label="View administrator profile">
-                    <div class="admin-user-avatar grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-[#d7b65d] font-bold text-[#173c2d]">
-                        @if ($profilePhotoUrl)
-                            <img src="{{ $profilePhotoUrl }}" alt="Profile photo of {{ auth()->user()->name }}" class="h-full w-full object-cover">
-                        @else
-                            {{ str(auth()->user()->name)->substr(0, 1)->upper() }}
-                        @endif
-                    </div>
-                    <div class="admin-user-details min-w-0">
-                        <p class="admin-user-name truncate text-xs font-semibold text-white">{{ auth()->user()->name }}</p>
-                        <p class="admin-user-role mt-1 text-[10px] text-green-100/70">Administrator</p>
-                    </div>
-                    <svg class="ml-auto h-4 w-4 shrink-0 text-green-100/60" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m9 18 6-6-6-6" /></svg>
+                <a id="admin-user-card" href="{{ route('admin.profile') }}" class="admin-user-card text-green-100 transition hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-[#d7b65d]" aria-label="Settings" title="Settings">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m19.4 15 .1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5v.2a2 2 0 1 1-4 0V19a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1A2 2 0 1 1 7 4.5l.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5v-.2a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1 1.7 1.7 0 0 0 .3 1.8Z" /></svg>
                 </a>
             </div>
         </aside>
