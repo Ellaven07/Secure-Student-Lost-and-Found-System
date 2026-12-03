@@ -17,6 +17,7 @@
     </style>
 </head>
 <body class="min-h-screen">
+    @include('components.page-loader')
     @php($profilePhotoUrl = app(\App\Services\SupabaseStorageService::class)->url(auth()->user()->profile_photo_path))
     <div class="min-h-screen md:flex">
         <aside class="w-full bg-[#174b38] text-white md:fixed md:inset-y-0 md:left-0 md:flex md:w-64 md:flex-col">

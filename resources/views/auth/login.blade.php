@@ -53,6 +53,7 @@
     </style>
 </head>
 <body>
+    @include('components.page-loader')
     <main class="login-shell">
         <section class="brand-panel" aria-label="CvSU Lost and Found">
             <div class="brand-head"><div class="brand-mark"><img src="{{ asset('cvsu-logo.png') }}" alt="Cavite State University seal"></div></div>

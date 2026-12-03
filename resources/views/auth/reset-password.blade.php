@@ -34,6 +34,7 @@
     </style>
 </head>
 <body>
+    @include('components.page-loader')
     <main class="card">
         <div class="mark"><img src="{{ asset('cvsu-logo.png') }}" alt="Cavite State University seal" style="width:100%;height:100%;object-fit:contain;padding:3px"></div>
         <div class="eyebrow">Account recovery</div>

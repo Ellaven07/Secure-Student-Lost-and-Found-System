@@ -1,5 +1,63 @@
 //
 
+const pageLoader = document.getElementById('pageLoader');
+const pageLoadStartedAt = performance.now();
+
+function hidePageLoader() {
+    if (!pageLoader) {
+        return;
+    }
+
+    const minimumVisibleTime = 550;
+    const remainingVisibleTime = Math.max(0, minimumVisibleTime - (performance.now() - pageLoadStartedAt));
+
+    window.setTimeout(() => pageLoader.classList.add('is-hidden'), remainingVisibleTime);
+}
+
+function showPageLoader() {
+    pageLoader?.classList.remove('is-hidden');
+}
+
+if (document.readyState === 'complete') {
+    hidePageLoader();
+} else {
+    window.addEventListener('load', hidePageLoader, { once: true });
+}
+
+document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) {
+        return;
+    }
+
+    const link = event.target.closest('a[href]');
+
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+    }
+
+    if (link.hasAttribute('download') || (link.target && link.target !== '_self')) {
+        return;
+    }
+
+    const destination = new URL(link.href, window.location.href);
+
+    if (
+        destination.origin !== window.location.origin
+        || destination.href === window.location.href
+        || (destination.pathname === window.location.pathname && destination.search === window.location.search && destination.hash)
+    ) {
+        return;
+    }
+
+    showPageLoader();
+});
+
+document.addEventListener('submit', (event) => {
+    if (!event.defaultPrevented) {
+        showPageLoader();
+    }
+});
+
 const profilePhotoLimit = 2048 * 1024;
 const compressedPhotoTarget = 1900 * 1024;
 

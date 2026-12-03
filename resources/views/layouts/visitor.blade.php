@@ -12,6 +12,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-[#f6f8f6] font-['Poppins'] text-gray-800 antialiased">
+    @include('components.page-loader')
     <div class="min-h-screen">
         <header class="border-b border-gray-200 bg-white shadow-sm">
             <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-7">

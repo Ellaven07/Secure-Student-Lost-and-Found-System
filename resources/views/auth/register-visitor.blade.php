@@ -11,6 +11,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-[#f3f6f3] font-['DM_Sans'] text-[#23352d] antialiased">
+    @include('components.page-loader')
     <main class="mx-auto grid min-h-screen max-w-[1500px] lg:grid-cols-[.85fr_1.15fr]">
         <aside class="relative hidden min-h-screen flex-col justify-between overflow-hidden bg-[#174b38] p-10 text-white lg:flex xl:p-14" aria-label="CvSU Lost and Found visitor information">
             <div class="pointer-events-none absolute -right-44 top-1/4 h-[34rem] w-[34rem] rounded-full border border-white/10"></div>

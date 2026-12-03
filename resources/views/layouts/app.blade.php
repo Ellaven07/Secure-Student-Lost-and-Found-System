@@ -138,6 +138,7 @@
 </head>
 
 <body class="min-h-screen">
+    @include('components.page-loader')
     @php($profilePhotoUrl = app(\App\Services\SupabaseStorageService::class)->url(auth()->user()->profile_photo_path))
 
     @if (session('success'))<div hidden data-ui-toast data-kind="success">{{ session('success') }}</div>@endif
