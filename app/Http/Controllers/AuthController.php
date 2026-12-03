@@ -124,9 +124,11 @@ class AuthController extends Controller
 
     public function sendResetLink(Request $request): RedirectResponse
     {
-        $request->validate(['email' => ['required', 'email']]);
+        $validated = $request->validate(['email' => ['required', 'email']]);
 
-        Password::sendResetLink($request->only('email'));
+        if (User::query()->where('email', $validated['email'])->exists()) {
+            Password::sendResetLink($validated);
+        }
 
         return back()->with('status', 'If an account matches that email address, a password reset link will be sent.');
     }
